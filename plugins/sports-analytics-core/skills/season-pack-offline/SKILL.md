@@ -28,6 +28,8 @@ If the sport's MCP server is available (tools like `get_standings`, `get_leaders
 | UFC | FighterAPI | https://github.com/sports-data-hq/fighterapi-mcp/releases/download/season-pack/fighterapi-season-pack.zip |
 | Cricket | YorkerAPI | https://github.com/sports-data-hq/yorkerapi-mcp/releases/download/season-pack/yorkerapi-season-pack.zip |
 
+The same packs are on Hugging Face as datasets (https://huggingface.co/sportsdatahq), for an environment with the `datasets` library or no GitHub access: `load_dataset("sportsdatahq/<name>", "<table>")`, names in the org's table (for example `sportsdatahq/basketball-nba-wnba-ncaa-2025-26`, table `games`).
+
 Files are named `<api>-<league>-<season>-<kind>.csv`, where kind is games, standings, players or teams (tennis, golf, UFC and cricket use their sport's words; read the zip's file list). Each pack's `data/README.md` in the same repo lists every column.
 
 ## Steps

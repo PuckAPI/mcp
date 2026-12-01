@@ -23,7 +23,7 @@ Hockey analysis skills on PuckAPI: game previews, player and team research, and 
 
 ## Data it sends
 
-The skills call the PuckAPI MCP server at `mcp.puckapi.com`. Each call sends the tool name and its inputs (teams, players, dates, seasons) with your PuckAPI API key, and returns data. Nothing from your files or conversation is sent beyond what a tool call needs. Calls use credits on your PuckAPI account; a free key at https://puckapi.com/signup includes monthly credits.
+The skills call the PuckAPI MCP server at `mcp.puckapi.com`. Each call sends the tool name and its inputs (teams, players, dates, seasons) with your PuckAPI API key, and returns data. Nothing from your files or conversation is sent beyond what a tool call needs. Calls use credits on your PuckAPI account; a free key at https://puckapi.com/signup?utm_source=github&utm_medium=plugin-readme&utm_campaign=nhl-data includes monthly credits.
 
 Privacy policy: https://puckapi.com/privacy
 
