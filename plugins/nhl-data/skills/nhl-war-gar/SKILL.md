@@ -299,7 +299,7 @@ The WAR/GAR model produces:
 | Want to use WAR as a model feature for game prediction | Treat WAR as a team-level sum feature (sum of skater WARs) | `feature-engineering` |
 | Need to evaluate goalie value separately | Goalies use GSAA, not WAR | `nhl-goalie-gsax-report` |
 | Want to compare players for trade analysis | Use surplus value + component breakdown | `nhl-player-scouting` |
-| RAPM estimates look noisy | Check sample size per player; increase regularization or add seasons | `walk-forward-validation` for stability check |
+| RAPM estimates look noisy | Check sample size per player; increase regularization or add seasons | `backtesting` (walk-forward folds) for a stability check |
 
 ## Credits
 

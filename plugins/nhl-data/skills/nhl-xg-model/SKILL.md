@@ -237,7 +237,7 @@ The xG model produces:
 | Team xGF% computed, want to analyze team quality | Use xGF% alongside Corsi and PDO | `nhl-xg-report` |
 | Goalie xGA computed, want to evaluate goalie quality | xGA is the input to GSAA calculation | `nhl-goalie-gsax-report` |
 | Model is built, want to compare with the market | How the xG-implied win probability differs from the market probability | `market-vs-model` |
-| Want to validate the model with proper temporal splits | Hold out full seasons for out-of-sample testing | `walk-forward-validation` |
+| Want to validate the model with proper temporal splits | Hold out full seasons for out-of-sample testing | `backtesting` |
 | Calibration curve is off | Recalibrate probabilities with isotonic regression or Platt scaling | `probability-calibration` |
 
 ## Credits

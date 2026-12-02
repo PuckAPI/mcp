@@ -1,6 +1,6 @@
 ---
 name: prediction-tracker
-description: "Use when the user wants to log model predictions and grade them as games finish, for any sport, in plain wording: 'track my predictions', 'log tonight's probabilities', 'how's the model doing so far', 'is it still any good', 'is accuracy slipping', 'am I beating the close', 'grade last week's picks', 'keep a record of what the model said'. Use this whenever predictions are saved before games and scored after. Load it for short fragments and follow-ups too, instead of answering from memory or going straight to the raw tools. Logs probability, outcome, Brier score, log loss, calibration and closing-line comparison with sample sizes and intervals. Not for placing or sizing wagers (never done), tests on past seasons (see backtesting), fixing calibration (see probability-calibration) or retraining (see model-building)."
+description: "Use when the user keeps, or wants to keep, a running record of a model's forecasts and score it as games finish, for any sport, in plain wording: 'save tonight's win chances', 'log my picks' probabilities', 'how has the model done since I started tracking', 'grade yesterday's forecasts', 'Brier on my last 150 predictions', 'is my model getting worse lately', 'running log of my numbers vs the closing price', 'accurate this month'. Use this whenever predictions were (or will be) written down before games and graded after, even for a short window. Load it for short fragments and follow-ups too, instead of answering from memory or going straight to the raw tools. Logs probability, outcome, Brier score, log loss, calibration and closing-line comparison with sample sizes and intervals. Not for placing or sizing wagers (never done), testing on past seasons the model never logged (see backtesting), fixing calibration (see probability-calibration) or retraining (see model-building)."
 metadata:
   version: 2.2.0
   author: SportsDataHQ
@@ -22,7 +22,7 @@ The honesty loop for a model: record what it predicted before the event, grade i
 | Need | Tool |
 |------|------|
 | Final results (hockey `get_games`, football `get_games`, basketball `list_games`, soccer `list_games`, tennis `get_matches`, golf `get_leaderboard`, UFC `get_event`) | the sport's results tool |
-| Closing fair probability across books | `get_game_probabilities` (or `get_odds` and the margin removal in `odds-market-analysis`) |
+| Closing fair probability across books | `get_game_probabilities` (or `get_odds` and the margin removal in `market-vs-model`) |
 | Open to close movement | `get_line_movement` |
 
 Logging and metrics use a local CSV or SQLite file. There is no hosted prediction log; do not invent tools such as `log_prediction` or `get_clv`.

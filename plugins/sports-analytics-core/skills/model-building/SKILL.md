@@ -1,6 +1,6 @@
 ---
 name: model-building
-description: "Use when the user wants to build or choose a model that predicts sports outcomes, for any sport, in plain wording: 'predict who wins', 'which algorithm should I use', 'logistic regression or XGBoost', 'tune my model', 'train a classifier on fights', 'which features matter', 'can I blend two models', 'random forest for the NHL', 'my model is stuck at 55 percent'. Use this whenever a game or match prediction model is being built, picked or improved. Load it for short fragments and follow-ups too, instead of answering from memory or going straight to the raw tools. Always walk-forward; refuses k-fold. Not for building input features (see feature-engineering), checking probabilities (see probability-calibration), fold design alone (see walk-forward-validation), hockey shot models (see nhl-xg-model) or market comparison (see market-vs-model)."
+description: "Use when the user wants to build or choose a model that predicts sports outcomes, for any sport, in plain wording: 'predict who wins', 'which algorithm should I use', 'logistic regression or XGBoost', 'tune my model', 'train a classifier on fights', 'which features matter', 'can I blend two models', 'random forest for the NHL', 'my model is stuck at 55 percent'. Use this whenever a game or match prediction model is being built, picked or improved. Load it for short fragments and follow-ups too, instead of answering from memory or going straight to the raw tools. Always walk-forward; refuses k-fold. Not for building input features (see feature-engineering), checking probabilities (see probability-calibration), hockey shot models (see nhl-xg-model) or market comparison (see market-vs-model)."
 metadata:
   version: 2.2.0
   author: SportsDataHQ
@@ -34,7 +34,7 @@ Own data (feature matrix CSV): columns game_id, game_date, season, all feature c
 ## When NOT to Use
 
 - Feature construction: use `feature-engineering`
-- Checking the fold design: use `walk-forward-validation`
+- Checking the fold design: use `backtesting`
 - Checking probabilities are calibrated: use `probability-calibration`
 - Expected goals models: use `nhl-xg-model`
 - How our probability differs from the market's: use `market-vs-model`

@@ -213,7 +213,7 @@ Use the fair (no-margin) probability from `get_game_probabilities` for the impli
 
 ### Step 8: Walk-Forward Validation
 
-Use identical methodology to `walk-forward-validation` skill. Train on seasons 1-N, test on season N+1. Never use k-fold on time series.
+Use the walk-forward fold design in the `backtesting` skill. Train on seasons 1-N, test on season N+1. Never use k-fold on time series.
 
 For totals, the key metric is **RMSE on total goals** and **calibrated Brier score** on over/under binary targets at each line (5, 5.5, 6, 6.5).
 
@@ -271,7 +271,7 @@ The totals model produces:
 | Want totals in the daily workflow | Add totals to the daily slate | `nhl-daily-slate` |
 | Calibration is off | Recalibrate using isotonic regression | `probability-calibration` |
 | Want to backtest the totals model | Score predictions by season with sample sizes and intervals | `backtesting` |
-| Suspect under bias is real: want to validate | Test the pattern in walk-forward | `walk-forward-validation` |
+| Suspect under bias is real: want to validate | Test the pattern in walk-forward | `backtesting` |
 
 ## Credits
 

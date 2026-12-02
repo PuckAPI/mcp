@@ -11,7 +11,7 @@ metadata:
 Results and chances do not always match. This skill reports 5v5 expected goals for teams from PuckAPI, and for a single game the shots and where they came from, without inventing an xG number the game rows do not carry.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the PuckAPI MCP server (`https://mcp.puckapi.com/mcp`). Call them; never fill in a number from memory.
 - Seasons are 8-digit ids named by the year they start (20252026 = 2025-26). Teams by abbreviation (`list_teams`, 1 cr). Games by id from `get_games` (5 cr) or `get_schedule` (2 cr).
 - `get_team_stats(team, season)` (5 cr) returns 5v5 possession: Corsi%, Fenwick%, `expectedGoalsFor` and `expectedGoalsAgainst`, plus record and goals for and against. `get_standings` (2 cr) carries the same 5v5 columns. Team possession is 5v5 only.

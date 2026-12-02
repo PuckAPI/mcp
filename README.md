@@ -42,7 +42,7 @@ Claude: [calls get_player_stats x2 → side-by-side goals, assists, points, TOI,
 
 ## Skills
 
-16 Claude skills for hockey ship in this repo, plus 13 analytics skills for models, backtests, calibration and comparing a model with the market. Every number in an answer comes from a live PuckAPI tool call, and odds are information only: no stakes, no picks.
+15 Claude skills for hockey ship in this repo, plus 10 analytics skills for models, backtests, calibration and comparing a model with the market. Every number in an answer comes from a live PuckAPI tool call, and odds are information only: no stakes, no picks.
 
 Claude Code:
 
@@ -67,13 +67,12 @@ Codex: `codex plugin marketplace add PuckAPI/mcp`. Any agent that reads skills: 
 | `nhl-player-scouting` | Player search, season stats, game logs, per-game rates and multi-season trends |
 | `nhl-playoff-simulation` | Playoff chances by simulation from the standings, the schedule left and team ratings |
 | `nhl-puckapi-tools` | Picks the right PuckAPI tool for a request and keeps track of credit cost |
-| `nhl-research-workflow` | Four research patterns: exploration, hypothesis tests, model iteration and performance reports |
 | `nhl-totals-model` | A calibrated total-goals model for a game, compared with the market total as probability |
 | `nhl-war-gar` | Player value from shift data: RAPM ridge regression toward WAR and GAR |
 | `nhl-xg-model` | Train an expected-goals model on shot locations and events, with walk-forward validation |
 | `nhl-xg-report` | The expected-goals story of a team or game: who deserved to win, and finishing against expected |
 
-The analytics skills: `backtesting`, `data-pipeline`, `elo-engineering`, `feature-engineering`, `market-vs-model`, `model-building`, `odds-market-analysis`, `prediction-tracker`, `probability-calibration`, `season-pack-offline`, `sports-data-preflight`, `visualization`, `walk-forward-validation`.
+The analytics skills: `backtesting`, `data-pipeline`, `elo-engineering`, `feature-engineering`, `market-vs-model`, `model-building`, `prediction-tracker`, `probability-calibration`, `season-pack-offline`, `visualization`.
 
 Real answers on live data, with the credits each used: [example answers](https://github.com/sports-data-hq/sportsdatahq-skills/tree/main/docs/examples/nhl).
 

@@ -1,8 +1,8 @@
 ---
 name: data-pipeline
-description: "Use when the user wants to automate a sports model: run predictions every morning, set up a cron job or GitHub Action, store predictions in a database, version models, retrain on a schedule or get alerted when accuracy drifts. Covers pulls through any sport's SportsDataHQ MCP server. Not for one-off lookups (call your sport's tools directly), not for building the model (use model-building), not for historical testing (use backtesting), not for grading logged predictions (use prediction-tracker)."
+description: "Use when the user wants anything sports-related to run on its own or keeps getting numbers that do not line up: 'run my model every morning', 'schedule a script to grab results daily', 'GitHub Action to refresh my ratings', 'automate the whole thing', 'email me when the model gets worse', 'where do I store predictions', 'I joined two tables and lost rows', 'duplicate rows in my data', 'does this date belong to last season'. Load this skill first, before calling any data tool; it says which tools to call. Covers cron jobs and GitHub Actions, storage, model versioning, retraining and drift alerts, plus the data checks other skills point to (ids, season convention per sport, one league, duplicates, sample-size floors). Not for one-off lookups (call your sport's tools directly), building the model (use model-building), historical testing (use backtesting) or grading logged predictions (use prediction-tracker)."
 metadata:
-  version: 2.2.0
+  version: 2.3.0
   author: SportsDataHQ
 ---
 
@@ -29,6 +29,32 @@ claude -p "Pull today's games with the SportsDataHQ tools and save JSON to data/
 ```
 
 Own data: skip the tools and read files directly.
+
+## Data checks (run before any pull or analysis)
+
+Most wrong answers in sports analysis come from the data step, not the math: the wrong player with the same name, a season boundary off by one, a league mixed in, a game counted twice, or a conclusion drawn from eight games. Other skills point here for these checks.
+
+1. **Resolve every entity to an id with a search call.** Never pass a name where a tool wants an id, and never guess an id.
+   - Players: `search_players` (or `search_fighters` for UFC). If two results match, show both and ask, or pick by team and position and say so.
+   - Teams: the sport's `list_teams`; most tools also accept the team abbreviation.
+   - Games, matches, fights: get the id from `get_schedule`, `get_games`/`list_games`/`get_matches`, or the event (`get_event`, `get_tournament`).
+2. **Pin the season convention for the sport** and say it in the answer:
+
+   | Sport | `season` means |
+   |---|---|
+   | NHL | 8-digit id, start year + end year (20252026) |
+   | NFL, college football | the year the regular season starts (2025 = 2025-26) |
+   | NBA, college basketball | the year the season ends (2026 = 2025-26); WNBA calendar year |
+   | MLB, college baseball | calendar year |
+   | Soccer | the year the season starts (2025 = 2025-26); MLS, NWSL, Liga MX, Brazil, Argentina calendar year |
+   | Tennis, UFC | calendar year |
+   | Golf | tour season year (PGA Tour 2014 to 2024 seasons began the previous October) |
+   | Cricket | a year (2024) or split season (2024/25) |
+3. **Confirm the league.** Multi-league APIs default to the flagship (NHL, NFL, NBA, MLB, Premier League, ATP, PGA Tour). Pass `league` explicitly when the user means another, and never mix leagues in one average.
+4. **Deduplicate.** Count each game once per team or player; drop rows repeated across pages; for odds, one row per bookmaker per snapshot unless the user asked for all.
+5. **Decide if there is enough data.** State the sample size beside every rate. Rough floors before a rate means much: 10+ games for team form, 20+ games or 200+ plate appearances or 100+ shots for a player rate, 30+ balls for a batter vs bowler matchup, 50+ cases for any backtest. Below the floor, say "not enough data to say" and show the raw counts instead.
+
+Start any analysis answer with one line: `Data: <tools used>, <season(s) and league>, <sample size>.`
 
 ## Initial assessment
 

@@ -11,7 +11,7 @@ metadata:
 Save percentage mixes the goalie with the shots he faces. This skill reads goals saved above expected from PuckAPI's goalie leaderboard, and reports it with games and expected goals beside it.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the PuckAPI MCP server (`https://mcp.puckapi.com/mcp`). Call them; never fill in a number from memory.
 - Seasons are 8-digit ids named by the year they start (20252026 = 2025-26). The default is the most recent season with stats. Teams by abbreviation (`list_teams`, 1 cr). Pass `league` for the PWHL, AHL and others; say the league.
 - `get_goalie_stats(season, sort_by, min_games, team, limit)` (5 cr) returns the leaderboard sorted by save%, GAA, GSAX or wins. Fields: `gsax`, `expectedGoalsAgainst`, `highDangerSavePct`, `rollingSavePct`, `rollingGsax` (last 10 appearances), `trend`, `restDays`. Read these; do not recompute them. `min_games` defaults to 10 (early in a season, half the most games anyone has played); set it and say it.

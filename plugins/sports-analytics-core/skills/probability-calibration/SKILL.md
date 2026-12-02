@@ -1,6 +1,6 @@
 ---
 name: probability-calibration
-description: "Use when the user asks about the quality of a model's probabilities, for any sport, in plain wording: 'what's my Brier score', 'log loss of my predictions', 'reliability plot for my model', 'is 63 percent really 63 percent', 'is it overconfident', 'Platt or isotonic', 'are my probabilities off at the extremes', 'did calibration drift', 'fix my probabilities'. Use this whenever a Brier score, log loss, reliability diagram or calibration fix is asked for, even on a one-off set of predictions. Load it for short fragments and follow-ups too, instead of answering from memory or going straight to the raw tools. Verifies and fixes predicted probabilities against results with sample sizes and intervals. Not for logging predictions as they happen and grading them over time (see prediction-tracker), odds math (see odds-market-analysis), training (see model-building) or market comparison (see market-vs-model)."
+description: "Use when the user asks about the quality of a model's probabilities, for any sport, in plain wording: 'what's my Brier score', 'log loss of my predictions', 'reliability plot for my model', 'is 63 percent really 63 percent', 'is it overconfident', 'Platt or isotonic', 'are my probabilities off at the extremes', 'did calibration drift', 'fix my probabilities'. Use this whenever a Brier score, log loss, reliability diagram or calibration fix is asked for, even on a one-off set of predictions. Load it for short fragments and follow-ups too, instead of answering from memory or going straight to the raw tools. Verifies and fixes predicted probabilities against results with sample sizes and intervals. Not for logging predictions as they happen and grading them over time (see prediction-tracker), odds math or market comparison (see market-vs-model) or training (see model-building)."
 metadata:
   version: 2.2.0
   author: SportsDataHQ
@@ -31,7 +31,7 @@ A model that outputs 0.63 is useless until you know whether 63% actually means 6
 
 ## When NOT to Use
 
-- Odds math, devigging, or no-vig line calculation: see `odds-market-analysis`
+- Odds math, devigging, or no-vig line calculation: see `market-vs-model`
 - Training or improving a model: see `model-building`
 - Comparing calibrated probabilities with the market: see `market-vs-model`
 - Evaluating model accuracy only (without calibration): see `backtesting`
@@ -218,7 +218,7 @@ Recommendation: Apply Platt scaler to all future predictions
 | Probabilities are well-calibrated | Compare with the market's probability | `market-vs-model` |
 | Calibration drift detected | Audit recent prediction logs | `backtesting` |
 | Probabilities unreliable, model needs work | Retrain with better features | `model-building` |
-| Market odds needed for comparison | Extract fair (no-margin) probabilities | `odds-market-analysis` |
+| Market odds needed for comparison | Extract fair (no-margin) probabilities | `market-vs-model` |
 | Sample too small for calibration | Gather more data | `data-pipeline` |
 
 ## Credits

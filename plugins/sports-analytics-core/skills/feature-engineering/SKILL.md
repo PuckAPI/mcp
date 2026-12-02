@@ -40,7 +40,7 @@ Own data (CSV or JSON): verify game_date, home and away identifiers, result colu
 - Raw lookups: call `get_games`, `get_standings` or `get_team_stats` (hockey) or your sport's stats tools
 - What Corsi, Fenwick or PDO mean: use `nhl-advanced-stats`
 - Expected goals features: use `nhl-xg-model`
-- Training or evaluating the model: use `model-building` and `walk-forward-validation`
+- Training or evaluating the model: use `model-building` and `backtesting`
 
 ## Initial Assessment
 
@@ -186,13 +186,13 @@ Feature engineering produces:
 3. **Game index**: game_id and game_date for temporal sorting in walk-forward splits.
 4. **Feature audit log**: each feature name, window size, shift applied (Y/N), leakage risk (from catalog).
 
-Hand this output directly to `walk-forward-validation` or `model-building`.
+Hand this output directly to `backtesting` or `model-building`.
 
 ## What to Do Next
 
 | What You Found | Next Action | Skill |
 |----------------|-------------|-------|
-| Features built, need to evaluate a model | Validate with temporal splits | `walk-forward-validation` |
+| Features built, need to evaluate a model | Validate with walk-forward splits | `backtesting` |
 | Features built, ready to train | Train with walk-forward methodology baked in | `model-building` |
 | Suspect a feature has leakage | Audit shift/roll order, check leakage risk in catalog | `feature-engineering` (re-run Step 9) |
 | Want to add Elo as a feature | Build Elo ratings first | `elo-engineering` |

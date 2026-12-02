@@ -11,7 +11,7 @@ metadata:
 NHL DFS is scored on goals, assists, shots, blocks and the goalie's saves and win, so a lineup stack is built from a line or a power-play unit and a goalie on the right side of the game. Salaries and confirmed lines come from the user; projections come from the model's slate projections when the plan allows, or from the market's medians.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the PuckAPI MCP server. `season` is an 8-digit id (20252026 is 2025-26). Player ids come from `search_players(name)` (2 cr).
 - Required from the user: the salary file, cap, roster slots and scoring. DraftKings classic is usually 2 C, 3 W, 2 D, UTIL, G at 50,000; scoring roughly goal 8.5, assist 5, shot 1.5, block 1.3, goalie win 6, save 0.7, goal against -3.5. Confirm what the site uses.
 - Lines, power-play units and the confirmed starting goalie are not in the data. Take them from the user's file or message, or label stacks as built from the salary file's positions and the ice-time evidence.

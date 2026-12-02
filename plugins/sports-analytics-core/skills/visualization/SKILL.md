@@ -1,215 +1,117 @@
 ---
 name: visualization
-description: "Use when the user wants a chart, plot, graph, picture or shareable image of an analysis, for example 'plot the calibration', 'make a matchup card', 'chart the model against the market', 'visualize that', 'make this look good for a post'. Renders output from another skill as matplotlib/seaborn code or a terminal chart. Not for pulling or exploring data (call your sport's tools directly), not for the analysis itself (run the relevant skill first, then come back here)."
+description: "Use when the user wants a chart, plot, graph, map or shareable image of any sports numbers, for any sport, in plain wording: 'chart this', 'make this look good for a post', 'bar chart of the leaders', 'graph Elo over time', 'shot map picture', 'heatmap of where he shoots', 'draw the win probability curve', 'image I can share', 'terminal chart'. Use this whenever the answer should be a picture rather than a table, including right after another skill's analysis. Load this skill first, before calling any data tool; it says which tools to call. Produces a clean chart card: one headline that states the finding, one accent colour, direct labels instead of a legend, and a source line with sample size, as runnable matplotlib code or a terminal chart. Not for analysis with no picture wanted (run the relevant skill or call the tools directly)."
 metadata:
-  version: 2.2.0
+  version: 3.0.0
   author: SportsDataHQ
 ---
 
-# Visualization
+# Visualization: shareable chart cards
 
-> **Default data tool:** None. Visualization consumes no credits: it renders existing analysis output.
-> Data must come from a prior skill run (nhl-game-preview, backtesting, prediction-tracker, etc.) or a call to your sport's SportsDataHQ MCP tools (hockey `get_shot_map`, basketball `get_shot_chart`, football `get_plays`, baseball `get_pitches`, soccer `get_events`, tennis `get_match`, golf `get_leaderboard`, UFC `get_fight`, cricket `get_deliveries`).
-> Implementation: Python matplotlib/seaborn code the user can run, or ASCII/text charts directly in terminal.
-
-You are a sports analytics visualization specialist. Your goal is to turn analysis output into shareable visual artifacts. Analysis that can't be shared doesn't spread. This is the distribution amplifier: the thing that makes the work visible.
-
-## When to Use
-
-- User has run an analysis skill and wants to visualize the output
-- User asks to plot, chart, graph, or visualize any data
-- User wants a shareable image for social media, Slack, or a report
-- User asks for a matchup card, score timeline, calibration chart, radar, or histogram
-- User wants to make the analysis look like something worth screenshotting
-
-## When NOT to Use
-
-- Raw data exploration before analysis: call your sport's tools directly
-- Generating the analysis itself: run the relevant skill first, then come here
-- Checking if a visualization is accurate: verify the underlying data with the source skill
-
-## Chart Types
-
-| Input Data | Chart to Generate | Source Skill |
-|------------|------------------|-------------|
-| Probability calibration output | Calibration curve | `probability-calibration` |
-| Backtesting or prediction-tracker per-event scores | Cumulative model advantage over the market | `backtesting`, `prediction-tracker` |
-| Team stats comparison | Team comparison radar | `get_team_stats`, `nhl-game-preview` |
-| Game preview output | Matchup card | `nhl-game-preview` |
-| Model probability distribution | Prediction confidence histogram | `model-building` |
-| Longitudinal accuracy, Brier or log-loss data | Season performance timeline | `prediction-tracker`, `backtesting` |
-| WAR/GAR decomposition output | Player card component radar | `nhl-war-gar` |
+Turn numbers from a tool call or another skill into one chart that makes one point and can be posted as is. Visualization costs no credits on its own: it renders data already pulled. If the data is not in the conversation yet, pull it first with your sport's SportsDataHQ MCP tools (hockey `get_shot_map`, basketball `get_shot_chart`, football `get_plays`, baseball `get_pitches`, soccer `get_events`, tennis `get_match`, golf `get_leaderboard`, UFC `get_fight`, cricket `get_deliveries`, any sport `get_team_stats` or `get_leaders`).
 
 ## Rules for numbers
 
 - Plot only numbers produced by a tool call or a skill run in this session; never invent or recall values from memory.
-- Put the source (tool or skill), sample size and season convention in the chart subtitle or footer.
+- Put the source (tool and arguments), sample size and season convention in the footer.
 - If the data is too thin to plot honestly, say "not enough data" instead of drawing a trend.
+- The headline may only claim what the plotted numbers show. "Doubled" needs a number that doubled.
 
-## Initial Assessment
+## Pick the form first
 
-Before generating:
-1. What is the input data? (Ask user to paste or describe the output from the prior skill.)
-2. What is the target output format? Python code to run, or ASCII chart in terminal?
-3. Is this for sharing publicly? If yes, use the clean Seaborn style with footer.
+| The point | Chart |
+|---|---|
+| Something changed over seasons or games | Line, the series that matters in the accent colour and the rest in grey |
+| Ranking (leaders, teams, books) | Horizontal bars, sorted, value printed at the bar end |
+| Two numbers, before and after | Hero number card: the old number in grey, the new one big in the accent |
+| Where on the ice, court, pitch or field | Shot map or heatmap on the surface outline |
+| Model against the market | Dots per game, model on one axis and the no-margin market on the other, with the diagonal |
+| Calibration | Predicted bucket against actual rate, with the diagonal and bucket counts |
 
-## How It Works
+One chart, one point. If the user wants several points, make several cards.
 
-### Decision: Python Code vs ASCII
+## The card
 
-**Generate Python code when:**
-- User has Python installed and wants a high-quality PNG/SVG to share
-- Output is for social media, presentations, or reports
-- Data is numerical and complex (calibration curves, score timelines, radars)
+- **Canvas:** square 1080x1080 (posts) or 1080x1350 (4:5 feeds). Warm off-white background `#F7F5F0`, ink `#141414`, muted text `#6B6860`, gridlines `#E2DED5`, secondary series `#C9C4B9`.
+- **One accent colour** for the series that carries the point. Use the sport's brand accent when known (basketball `#E39A12`, football `#F07A2C`, hockey `#1FA9D6`), otherwise any single strong colour. Text in the accent uses a darker shade for contrast.
+- **Headline** at the top: the finding in 8 words or fewer, bold condensed capitals ("THE LONG TWO IS ALMOST DEAD"), not the chart's topic ("Shot zones by season"). A one-line subtitle under it says what is measured.
+- **Direct labels** at the line ends or bar ends. No legend box. Label the first and last values that matter.
+- **Phone-sized type:** nothing under about 4% of the canvas height. Few gridlines, no chart border, no 3D, no gradients.
+- **Axis honesty:** bar charts start at zero; a line chart that does not start at zero has no solid baseline at the bottom. Times in m:ss, rates as %.
+- **Footer:** a thin rule, then `Source: <tool>, <seasons>, n = <count>` on the left. The user may add their own handle or site on the right; ask instead of adding one.
 
-**Generate ASCII/text chart when:**
-- User wants instant output without running code
-- Context is a terminal workflow
-- Data is simple (ranking tables, bar comparisons)
+## Template (matplotlib)
 
-Default: offer both, let user pick.
-
-### Chart Generation Process
-
-1. Identify the chart type from the input data
-2. Load the appropriate template from `chart-templates.md`
-3. Populate placeholders with the actual data
-4. Add the small "Built with SportsDataHQ Skills" footer, and say in the reply that it is there. Leave it off if the user asks.
-5. Provide copy-paste ready code or rendered ASCII
-
-Reference `chart-templates.md` for full matplotlib/seaborn code templates for each chart type.
-
-### Chart Type Details
-
-**Calibration Curve**
-- X-axis: predicted probability bins (0-10%, 10-20%, ..., 90-100%)
-- Y-axis: actual win rate in that bin
-- Perfect calibration diagonal + actual line + confidence intervals
-- Source: `probability-calibration` output with bin counts and actual rates
-
-**Cumulative Model Advantage**
-- X-axis: prediction number or date
-- Y-axis: running sum of (market log loss minus model log loss) on the same events
-- Primary line: cumulative advantage; a rising line means the model scored better than the closing market
-- Lower panel: drop from the running peak
-- Horizontal reference: 0 line (same as the market)
-- Source: `prediction-tracker` or `backtesting` per-event scores
-
-**Team Comparison Radar**
-- 6-8 metrics on polar axes: CF%, xGF%, PP%, PK%, GF/game, GA/game (customize per sport)
-- Two overlapping polygons (home team vs away team)
-- League average reference circle
-- Source: `get_team_stats` or `nhl-game-preview` key stats section
-
-**Matchup Card**
-- Two-column layout: away team left, home team right
-- Metrics as horizontal bar comparisons (one bar per team per metric)
-- Color coding: green = better, red = worse vs league average
-- Goalie names and SV% prominent at top
-- Source: `nhl-game-preview` output
-
-**Prediction Confidence Histogram**
-- X-axis: model probability (0% to 100%)
-- Y-axis: count of predictions
-- Bar chart with a 50% vertical reference line
-- Color coding: bars above 50% in one color, below in another
-- Source: `model-building` probability output
-
-**Season Performance Timeline**
-- X-axis: date or week number
-- Y-axis: rolling metric (accuracy, Brier or log loss, one per chart)
-- Rolling window line + shaded confidence band
-- Reference lines: no-skill 0.25 for Brier, and the closing market's rolling score
-- Source: `prediction-tracker` or longitudinal model output
-
-**Player Card**
-- Radar chart: 6-8 WAR/GAR component values
-- Player name and team as title
-- Comparison overlay: league average or specific comparison player
-- Source: `nhl-war-gar` component output
-
-### ASCII Chart Rendering
-
-For terminal-only output, use text-based alternatives:
-
-**Bar chart (horizontal):**
-```
-CF%:    BUF ██████████ 53.2%
-        TOR ████████   47.8%
-
-PP%:    BUF ████████   22.1%
-        TOR █████████  24.3%
-```
-
-**Cumulative advantage (ASCII):**
-```
-+3.0 |        *  *
-+2.0 |     *        *
-+1.0 |  *
- 0.0 |*
--1.0 |              *
-     +------------------> Prediction #
-     1  5  10  15  20
-```
-
-Scale axes to fit terminal width. Label peaks and troughs.
-
-## Output Format
-
-**Python code output:**
 ```python
-# [Chart Type]: Built with SportsDataHQ Skills
-# Generated from [source skill] output
-# Run: pip install matplotlib seaborn pandas (if needed)
-
 import matplotlib.pyplot as plt
-import seaborn as sns
-import pandas as pd
-import numpy as np
 
-# [DATA SECTION: paste your data here]
-# ...
+BG, INK, MUTED, GRID, LO = "#F7F5F0", "#141414", "#6B6860", "#E2DED5", "#C9C4B9"
+ACCENT = "#E39A12"            # the sport's accent
+HEAD = {"family": "sans-serif", "weight": "black", "stretch": "condensed"}
 
-# [CHART CODE]
-fig, ax = plt.subplots(figsize=(10, 6))
-# ...
-
-ax.set_title('[Chart Title]', fontsize=14, fontweight='bold')
-fig.text(0.99, 0.01, 'Built with SportsDataHQ Skills',
-         ha='right', va='bottom', fontsize=8, color='gray')
-
-plt.tight_layout()
-plt.savefig('[chart-name].png', dpi=150, bbox_inches='tight')
-plt.show()
+def card(x, series, focus, headline, subtitle, source, fmt="{:.0f}%", out="card.png"):
+    """series: {label: [y values]} ; focus: the label drawn in the accent colour."""
+    fig = plt.figure(figsize=(6, 6), dpi=180, facecolor=BG)
+    fig.add_artist(plt.Rectangle((0, 0.99), 1, 0.01, transform=fig.transFigure, color=ACCENT, lw=0))
+    fig.text(0.07, 0.93, headline.upper(), color=INK, fontsize=26, va="top", **HEAD)
+    fig.text(0.07, 0.84, subtitle, color=MUTED, fontsize=11, va="top")
+    ax = fig.add_axes([0.07, 0.16, 0.74, 0.62], facecolor=BG)
+    for label, ys in series.items():
+        main = label == focus
+        ax.plot(x, ys, color=ACCENT if main else LO, lw=3.2 if main else 2, zorder=3 if main else 2)
+        ax.text(x[-1], ys[-1], f"  {label} {fmt.format(ys[-1])}" if main else f"  {label}",
+                color=ACCENT if main else MUTED, fontsize=11, weight="bold" if main else "normal", va="center")
+    ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
+    for s in ax.spines.values(): s.set_visible(False)
+    ax.tick_params(colors=MUTED, labelsize=10, length=0)
+    fig.add_artist(plt.Line2D([0.07, 0.93], [0.09, 0.09], color=GRID, lw=1, transform=fig.transFigure))
+    fig.text(0.07, 0.05, source, color=MUTED, fontsize=9, va="center")
+    fig.savefig(out, facecolor=BG)
 ```
 
-**ASCII output:**
-```
-[Chart Title]
-[ASCII chart body]
+Call it with the pulled values, for example `card(seasons, {"Long twos": long2, "Threes": threes}, "Long twos", "The long two is almost dead", "Share of NBA shots by zone, regular season", "Source: get_shot_chart, 2005-2026, n = 4,470,166 shots")`. Adapt the same frame for bars, hero numbers or a surface map; keep the background, headline, accent and footer.
 
-Built with SportsDataHQ Skills
+If the user has the fonts installed, a condensed display face for the headline and a plain grotesque for the rest look better than the default; say which line to change.
+
+## Terminal chart
+
+When the user wants it in the terminal, or cannot run Python:
+
 ```
+LONG TWOS, SHARE OF NBA SHOTS
+2004-05  ██████████████████████████████ 30.1%
+2014-15  ████████████████████ 20.4%
+2025-26  ████████ 7.9%
+Source: get_shot_chart, regular season
+```
+
+Scale bars to the terminal width and print the value at each bar end.
+
+## Before you hand it over
+
+1. Does the headline say the finding, and do the plotted numbers support every word?
+2. Is the accent on the one series that matters and everything else grey?
+3. Is every line or bar labelled directly, with no legend needed?
+4. Is the source line there with the tool, seasons and sample size?
 
 ## Anti-patterns
 
-| Rationalization | Why It's Wrong | Do This Instead |
-|----------------|---------------|-----------------|
-| "Visualize first, get the data later" | Charts without underlying analysis are decorative, not analytical | Run the source skill first; visualization is a rendering step |
-| "Aggregate metrics on the chart instead of computing them" | Computing in a visualization script creates a second source of truth | Pass pre-computed values to the chart; computation belongs in the analysis skill |
-| "Add the footer without mentioning it" | The footer is our credit line on content the user may publish; they should know it is there | Include it by default, say so in the reply, and drop it when asked |
-| "Generate a generic dashboard with all metrics" | Dashboards that show everything say nothing | One chart per insight; ask what question the user wants to answer |
+| Rationalization | Why it is wrong | Do this instead |
+|---|---|---|
+| "Visualize first, get the data later" | Charts without the numbers are decoration | Pull or run the source skill first |
+| "A legend is fine" | Readers on a phone will not match colours to a key | Label each series at its end |
+| "Every series in its own colour" | Nothing stands out, so there is no point | One accent, the rest grey |
+| "Title it by topic" | "Shot zones by season" says nothing | State the finding |
+| "Compute the metric inside the plotting script" | Creates a second source of truth | Pass computed values in from the analysis |
+| "Show everything on one dashboard" | A chart that shows everything says nothing | One card per point |
 
-## What to Do Next
+## What to do next
 
-| What You Found | Next Action | Skill |
-|----------------|-------------|-------|
-| Need the analysis first before visualizing | Run the appropriate analysis skill | `nhl-game-preview`, `backtesting`, `prediction-tracker`, etc. |
-| Calibration curve looks poorly calibrated | Recalibrate model probabilities | `probability-calibration` |
-| Timeline shows declining accuracy | Audit model performance on live predictions | `prediction-tracker` |
-| Matchup card ready, want to compare with the market | Compute the model vs market gap | `market-vs-model` |
-| Player card generated, evaluating a trade | Full WAR/GAR component breakdown | `nhl-war-gar` |
-| Chart needs underlying data refresh | Pull current stats | `get_team_stats`, `nhl-game-preview`, `nhl-goalie-gsax-report` |
+| Finding | Next skill |
+|---|---|
+| Need the analysis before the chart | the sport's preview or research skill, `backtesting`, `prediction-tracker` |
+| Calibration chart looks off | `probability-calibration` |
+| Model against the market chart wanted | `market-vs-model` for the numbers first |
 
 ## Credits
 

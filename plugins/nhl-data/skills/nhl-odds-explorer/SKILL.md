@@ -1,6 +1,6 @@
 ---
 name: nhl-odds-explorer
-description: "Use when the user asks what the NHL lines or prices are for a game, in fan or analyst wording: 'what are the books saying about Panthers tonight', 'who is the favorite and by how much', 'which book has the best number on the Oilers', 'did the line move today', 'what is the total on Sabres Bruins', 'how big is the juice here', 'alt puck lines', 'first period market'. Use this whenever a hockey game and its price, spread, total or market chance come up. Load it for short fragments and follow-ups too, instead of answering from memory or going straight to the raw tools. Compares moneylines, puck lines and totals across books with implied and no-margin probability and line movement. Odds are information only, no stakes or picks. Not for odds math in general (see odds-market-analysis), our model against the market (see market-vs-model), player props (see nhl-player-props-research) or results."
+description: "Use when the user asks what the NHL lines or prices are for a game, in fan or analyst wording: 'what are the books saying about Panthers tonight', 'who is the favorite and by how much', 'which book has the best number on the Oilers', 'did the line move today', 'what is the total on Sabres Bruins', 'how big is the juice here', 'alt puck lines', 'first period market'. Use this whenever a hockey game and its price, spread, total or market chance come up. Load it for short fragments and follow-ups too, instead of answering from memory or going straight to the raw tools. Compares moneylines, puck lines and totals across books with implied and no-margin probability and line movement. Odds are information only, no stakes or picks. Not for odds math or our model against the market (see market-vs-model), player props (see nhl-player-props-research) or results."
 metadata:
   version: 2.2.0
   author: SportsDataHQ
@@ -24,7 +24,7 @@ You are an expert in how betting markets price hockey. Show what the books are p
 
 ## When NOT to Use
 
-- Devigging methods, closing-line comparison or calibration of prices: `odds-market-analysis`
+- Devigging methods, closing-line comparison or calibration of prices: `market-vs-model`
 - Comparing a model's probability with the market: `market-vs-model`
 - Results and schedules: `get_games` and `get_schedule`
 - Historical odds for testing: `backtesting`
@@ -61,7 +61,7 @@ Not available: public betting percentages and live in-game odds. Odds and props 
    margin = implied_a + implied_b - 1
    fair_a = implied_a / (implied_a + implied_b)
    ```
-   Report the margin per book and the fair probability. Method detail lives in `odds-market-analysis`.
+   Report the margin per book and the fair probability. Method detail lives in `market-vs-model`.
 5. **Line movement (on request).** `get_line_movement`: opening line, latest line, direction and size. A move of 10 or more cents on a moneyline, or half a goal on a total, is notable. Report what moved and when. Do not claim to know who caused it.
 6. **Lead with the finding**, then the table.
 
@@ -112,7 +112,7 @@ Sources: get_odds, get_game_probabilities[, get_line_movement]
 
 | Want | Skill |
 |------|-------|
-| Remove margin and score closing lines | `odds-market-analysis` |
+| Remove margin and score closing lines | `market-vs-model` |
 | Compare our probability with the market's | `market-vs-model` |
 | Full game context | `nhl-game-preview` |
 | The whole slate | `nhl-daily-slate` |

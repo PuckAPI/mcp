@@ -11,7 +11,7 @@ metadata:
 Hockey streaming is about games played in the window, which goalie is likely to start, and who plays on the power play. This skill builds the week from the schedule, goalie workload and form, skater ice time and opponent offense. Confirmed starting goalies and line combinations are not in the data, so it says which are inferred.
 
 ## Before you start
-- For anything across games, seasons or players, apply the sports-data-preflight checks first (ids from search, the season convention, one league, enough data).
+- For anything across games, seasons or players, apply the data checks in data-pipeline first (ids from search, the season convention, one league, enough data).
 - Tools come from the PuckAPI MCP server. `season` is an 8-digit id (20252026 is 2025-26). Player ids come from `search_players(name)` (2 cr).
 - League scoring and categories come from the user; if unstated, report counting stats and say the ranking is not category-specific.
 - Confirmed starters, line combinations and power-play units are not in the data. Report ice time and power-play production as the evidence, and say starts are inferred from workload and rest.

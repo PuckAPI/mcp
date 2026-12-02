@@ -15,7 +15,6 @@ Hockey analysis skills on PuckAPI: game previews, player and team research, and 
 - `nhl-player-scouting`: Use when the user asks how an NHL player is playing, a player's points per game, a team's top scorers, to compare two skaters, how a prospect from another league translates to the NHL (NHLe), or wants stats for fantasy.
 - `nhl-playoff-simulation`: Use when the user asks about NHL playoff, seeding or Cup chances, in fan or analyst wording.
 - `nhl-puckapi-tools`: Use when any hockey skill needs data, or when the user asks which PuckAPI tool or endpoint to call, in developer wording.
-- `nhl-research-workflow`: Use when the user asks how to analyze hockey data with Claude, how to structure an analysis session, how to test a hunch about a team or player, how to improve a model that is stuck, or how to write up model performance.
 - `nhl-totals-model`: Use when the user asks how many goals an NHL game will have, in fan or analyst wording.
 - `nhl-war-gar`: Use when the user asks how valuable an NHL skater really is, in fan or analyst wording.
 - `nhl-xg-model`: Use when the user wants to build or train their own hockey shot-quality model, in fan or analyst wording.
