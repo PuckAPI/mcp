@@ -1,5 +1,7 @@
 # SportsDataHQ: analytics core
 
+Independent: SportsDataHQ and its sport brands (PuckAPI, DunkAPI, EndzoneAPI, FastballAPI, StrikerAPI, AcesAPI, BirdieAPI, FighterAPI, YorkerAPI) are not affiliated with or endorsed by the NHL, NBA, NFL, MLB, the NCAA or any other league, team or governing body. League and team names describe the data only.
+
 Sport-agnostic skills: model building, feature engineering, backtesting, walk-forward validation, calibration, Elo, visualization, data pipelines, and comparing a model with the market as information. Charts from the visualization skill carry a small "Built with SportsDataHQ Skills" footer unless you ask to leave it off.
 
 ## Skills
