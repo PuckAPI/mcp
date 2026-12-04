@@ -10,7 +10,7 @@
 <br>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg?style=flat-square)](LICENSE)
-[![Tools](https://img.shields.io/badge/tools-28-10b981?style=flat-square)](#available-tools)
+[![Tools](https://img.shields.io/badge/tools-29-10b981?style=flat-square)](#available-tools)
 [![Seasons](https://img.shields.io/badge/seasons-16+-10b981?style=flat-square)](#data-coverage)
 [![Skills](https://img.shields.io/badge/skills-16-10b981?style=flat-square)](https://github.com/sports-data-hq/sportsdatahq-skills)
 [![PuckAPI MCP connector](https://glama.ai/mcp/connectors/io.github.noahowsh/puckapi/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.noahowsh/puckapi)
@@ -20,6 +20,51 @@
 </div>
 
 <br>
+
+## First call in plain Python
+
+No package needed: standard library only. Set `PUCKAPI_API_KEY` to your key (free at https://puckapi.com/signup) and run this. `get_standings` costs 2 credits.
+
+```python
+import json, os, urllib.request
+
+req = urllib.request.Request(
+    "https://mcp.puckapi.com/v1/get_standings",
+    data=json.dumps({}).encode(),
+    headers={"x-api-key": os.environ["PUCKAPI_API_KEY"], "content-type": "application/json"},
+)
+with urllib.request.urlopen(req) as resp:
+    data = json.load(resp)["data"]
+    print("credits left:", resp.headers["x-credits-remaining"])
+rows = next(v for v in data.values() if isinstance(v, list))
+for row in rows[:5]:
+    print(row)
+```
+
+Every tool works the same way: POST https://mcp.puckapi.com/v1/<tool>, JSON in, `{"data": ...}` out, with `X-Credits-Used` and `X-Credits-Remaining` headers.
+
+## PuckAPI at a glance
+
+- NHL data and odds API: NHL and PWHL stats, play-by-play, expected goals and odds. REST API and MCP server. Free to start.
+- 29 tools (28 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
+- Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
+- MCP server: https://mcp.puckapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
+- REST: POST https://mcp.puckapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
+- Python: `pip install puckapi`. JavaScript: `npm install puckapi-client`
+- Play-by-play events: 6,900,000+. Every event since 2010-11, with coordinates, strength state and the players involved where the event has them.
+- Games: 23,000+. Regular season, playoffs, and preseason across supported seasons.
+- Odds records: 191,000+. Moneyline, puck line and total by sportsbook for every regular-season and playoff game from 2019-20, about 16 to 18 books a game from 2020-21 to 2023-24 and 8 since.
+
+| Credits | Tools |
+| --- | --- |
+| 1 | list_teams |
+| 2 | get_standings, get_schedule, search_players |
+| 5 | get_games, get_team_stats, get_player_stats, get_goalie_stats, get_skater_season_stats, get_player_game_log, get_predictions, get_playoff_projections, get_game_probabilities |
+| 10 | get_odds, get_game_detail, get_head_to_head, get_plays, get_shot_map, get_shifts, get_situation_time, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_alt_lines, get_prop_probabilities |
+| 25 | get_prop_projections (paid plans), get_line_movement, get_prop_backtest |
+
+- get_player_props: 10 credits a game before it starts and 20 once it has been played (accounts opened before October 30 2026 pay 10 for every game).
+- get_prop_history: 10 credits for every 25 games already played that a call covers, and at least 10 a call (accounts opened before November 1 2026 pay 10 a call).
 
 ```
 You:    "What were last night's NHL scores?"
@@ -126,7 +171,7 @@ claude mcp add --transport http puckapi \
 
 ## Available Tools
 
-28 tools. Credits per call in the second column.
+29 tools. Credits per call in the second column.
 
 | Tool | Credits | What it returns |
 |------|---------|-----------------|
@@ -149,6 +194,7 @@ claude mcp add --transport http puckapi \
 | `get_odds` | 10 | Use when checking betting lines. |
 | `get_player_props` | 10 | Use for player prop lines by sportsbook: over/under on points, goals, assists, shots on goal, blocked shots, goalie saves, power-play points, anytime and first goal scorer, from May 2023 (DraftKings, FanDuel, BetMGM, ESPN BET, Pinnacle and others). |
 | `get_plays` | 10 | Use for play-by-play events: goals, shots, misses, blocks, faceoffs, hits, giveaways, takeaways, penalties, with rink coordinates, strength state (5v5, 5v4), zone, and the players involved. |
+| `get_playoff_projections` | 5 | Use for playoff chances by simulation from the standings, the schedule left and team ratings. |
 | `get_prop_history` | 10 | Use to see how a player did against his prop line over time: for one market (points, goals, assists, shots on goal, blocked shots, goalie saves, power-play points, or anytime or first goal scorer), one row per game with the closing line (the median across books, or one book's), the opening line (the same as the close wherever only one capture was taken), the prices, what the player actually recorded from our box scores and the result against the line, plus the over rate, up to 200 games a call. |
 | `get_prop_movement` | 10 | Use to see how one player's prop line moved before a game: every capture we hold, book by book and oldest first, with the line, both prices and the minutes before the start. line_change is the last capture's line minus the first's. |
 | `get_prop_probabilities` | 10 | Use for what the market thinks of the player props in one game, not any one book's price: for each player and each line, the average implied probability (margin in) and the fair probability (margin out), with how many books each rests on. |
@@ -164,8 +210,8 @@ claude mcp add --transport http puckapi \
 | Category | Details |
 |----------|---------|
 | **Games** | 23,000+ across 16 seasons |
-| **Play-by-play** | Every event since 2010-11 with rink coordinates (6.8M+ events) |
-| **Odds** | Every game from 2019-20: about 12-14 books a game for 2020-21 to 2023-24, 60+ in 2025-26, and 8 books including Pinnacle captured hourly from October 2026 |
+| **Play-by-play** | Every event since 2010-11 with rink coordinates (6.9M+ events) |
+| **Odds** | Every game from 2019-20: about 16 to 18 books a game from 2020-21 to 2023-24 and 8 since |
 | **Line movement** | Hourly snapshots from September 2026 |
 | **Players** | 4,800+ skaters and goalies |
 | **Computed** | Expected goals, GSAX, Corsi and Fenwick |
