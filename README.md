@@ -46,7 +46,7 @@ Every tool works the same way: POST https://mcp.puckapi.com/v1/<tool>, JSON in, 
 ## PuckAPI at a glance
 
 - NHL data and odds API: NHL and PWHL stats, play-by-play, expected goals and odds. REST API and MCP server. Free to start.
-- 29 tools (28 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
+- 32 tools (31 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.puckapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
 - REST: POST https://mcp.puckapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -57,9 +57,9 @@ Every tool works the same way: POST https://mcp.puckapi.com/v1/<tool>, JSON in, 
 
 | Credits | Tools |
 | --- | --- |
-| 1 | list_teams |
+| 1 | list_teams, get_data_status |
 | 2 | get_standings, get_schedule, search_players |
-| 5 | get_games, get_team_stats, get_player_stats, get_goalie_stats, get_skater_season_stats, get_player_game_log, get_predictions, get_playoff_projections, get_game_probabilities |
+| 5 | get_games, get_team_stats, get_player_stats, get_goalie_stats, get_skater_season_stats, get_player_game_log, get_predictions, get_playoff_projections, get_game_probabilities, get_line_at_time, get_rest_and_travel |
 | 10 | get_odds, get_game_detail, get_head_to_head, get_plays, get_shot_map, get_shifts, get_situation_time, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_alt_lines, get_prop_probabilities |
 | 25 | get_prop_projections (paid plans), get_line_movement, get_prop_backtest |
 
@@ -171,7 +171,7 @@ claude mcp add --transport http puckapi \
 
 ## Available Tools
 
-29 tools. Credits per call in the second column.
+32 tools. Credits per call in the second column.
 
 | Tool | Credits | What it returns |
 |------|---------|-----------------|
@@ -195,6 +195,8 @@ claude mcp add --transport http puckapi \
 | `get_player_props` | 10 | Use for player prop lines by sportsbook: over/under on points, goals, assists, shots on goal, blocked shots, goalie saves, power-play points, anytime and first goal scorer, from May 2023 (DraftKings, FanDuel, BetMGM, ESPN BET, Pinnacle and others). |
 | `get_plays` | 10 | Use for play-by-play events: goals, shots, misses, blocks, faceoffs, hits, giveaways, takeaways, penalties, with rink coordinates, strength state (5v5, 5v4), zone, and the players involved. |
 | `get_playoff_projections` | 5 | Use for playoff chances by simulation from the standings, the schedule left and team ratings. |
+| `get_line_at_time` | 5 | A sportsbook's line at a given moment against the close, for a game or a player prop. |
+| `get_rest_and_travel` | 5 | A team's rest days, back-to-backs and travel, game by game. |
 | `get_prop_history` | 10 | Use to see how a player did against his prop line over time: for one market (points, goals, assists, shots on goal, blocked shots, goalie saves, power-play points, or anytime or first goal scorer), one row per game with the closing line (the median across books, or one book's), the opening line (the same as the close wherever only one capture was taken), the prices, what the player actually recorded from our box scores and the result against the line, plus the over rate, up to 200 games a call. |
 | `get_prop_movement` | 10 | Use to see how one player's prop line moved before a game: every capture we hold, book by book and oldest first, with the line, both prices and the minutes before the start. line_change is the last capture's line minus the first's. |
 | `get_prop_probabilities` | 10 | Use for what the market thinks of the player props in one game, not any one book's price: for each player and each line, the average implied probability (margin in) and the fair probability (margin out), with how many books each rests on. |
@@ -204,6 +206,7 @@ claude mcp add --transport http puckapi \
 | `get_line_movement` | 25 | Use when analyzing how betting lines moved over time. |
 | `get_prop_backtest` | 25 | Use to test an idea about player props without pulling every row: how often a kind of prop went over or under against what the market implied, across every finished game we hold prices for that fits your filters. |
 | `get_prop_projections` | 25 | Paid plans only (not available on the free plan). |
+| `get_data_status` | 1 | How fresh each dataset is: last updated, update cadence and status. |
 
 ## Data Coverage
 
