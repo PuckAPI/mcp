@@ -46,7 +46,7 @@ Every tool works the same way: POST https://mcp.puckapi.com/v1/<tool>, JSON in, 
 ## PuckAPI at a glance
 
 - NHL data and odds API: NHL and PWHL stats, play-by-play, expected goals and odds. REST API and MCP server. Free to start.
-- 37 tools (36 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
+- 42 tools (41 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
 - Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
 - MCP server: https://mcp.puckapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
 - REST: POST https://mcp.puckapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
@@ -57,12 +57,12 @@ Every tool works the same way: POST https://mcp.puckapi.com/v1/<tool>, JSON in, 
 
 | Credits | Tools |
 | --- | --- |
-| 0 | get_standings, get_schedule, get_game_detail |
+| 0 | get_standings, get_schedule, get_game_detail, get_season_file |
 | 1 | get_data_status, list_teams |
 | 2 | search_players, get_injuries |
-| 5 | get_team_stats, get_games, get_player_stats, get_goalie_stats, get_skater_season_stats, get_player_game_log, get_fantasy_points, get_line_at_time, get_line_vs_close, get_rest_and_travel, get_game_probabilities, get_predictions, get_playoff_projections |
+| 5 | get_team_stats, get_games, get_player_stats, get_goalie_stats, get_skater_season_stats, get_player_game_log, get_fantasy_points, get_line_at_time, get_line_vs_close, get_rest_and_travel, get_starting_goalies, get_game_probabilities, get_strength_of_schedule, get_predictions, get_playoff_projections |
 | 10 | get_head_to_head, get_odds, get_player_props, get_prop_history, get_prop_movement, get_market_odds, get_prop_probabilities, get_fair_prices, get_plays, get_shot_map, get_shifts, get_situation_time, get_lines, get_alt_lines |
-| 25 | get_line_movement, get_prop_backtest, get_prop_projections (paid plans) |
+| 25 | get_line_movement, get_prop_correlation, get_prop_backtest, get_book_accuracy, get_prop_projections (paid plans) |
 
 - get_player_props: 10 credits a game before it starts and 20 once it has been played (accounts opened before October 30 2026 pay 10 for every game).
 - get_prop_history: 10 credits for every 25 games already played that a call covers, and at least 10 a call (accounts opened before November 1 2026 pay 10 a call).
@@ -172,7 +172,7 @@ claude mcp add --transport http puckapi \
 
 ## Available Tools
 
-37 tools. Credits per call in the second column.
+42 tools. Credits per call in the second column.
 
 | Tool | Credits | What it returns |
 |------|---------|-----------------|
