@@ -10,7 +10,7 @@
 <br>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg?style=flat-square)](LICENSE)
-[![Tools](https://img.shields.io/badge/tools-37-10b981?style=flat-square)](#available-tools)
+[![Tools](https://img.shields.io/badge/tools-42-10b981?style=flat-square)](#available-tools)
 [![Seasons](https://img.shields.io/badge/seasons-16+-10b981?style=flat-square)](#data-coverage)
 [![Skills](https://img.shields.io/badge/skills-16-10b981?style=flat-square)](https://github.com/sports-data-hq/sportsdatahq-skills)
 [![PuckAPI MCP connector](https://glama.ai/mcp/connectors/io.github.noahowsh/puckapi/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.noahowsh/puckapi)
@@ -176,42 +176,47 @@ claude mcp add --transport http puckapi \
 
 | Tool | Credits | What it returns |
 |------|---------|-----------------|
-| `get_game_detail` | 0 | Use when you need everything about one game: both teams' full info, all betting odds (opening is the game-day morning line and first is each book's first posted line, so opening is usually later; odds_note says so... |
-| `get_schedule` | 0 | Use when checking what games are coming up. |
-| `get_standings` | 0 | Use when checking where teams rank in their division or conference. |
-| `get_data_status` | 1 | Use to check how fresh the data is before you rely on it, or to say when something was last updated. |
-| `list_teams` | 1 | Use when you need team abbreviations, or to see all 32 active NHL teams with city, conference, division, and arena. |
-| `get_injuries` | 2 | Use for the NHL injury report (Out, Day-To-Day, Injured Reserve, Suspension) with the injury and expected return, as captured on the latest day or on date, and when each player was first seen on it; or pass player... |
-| `search_players` | 2 | Use when looking up a player by name. |
-| `get_fantasy_points` | 5 | Use for a player's fantasy points game by game under a named scoring system (draftkings (DraftKings classic), fanduel (FanDuel)) or your own weights, with each game's points broken down by stat and bonus, and the... |
-| `get_game_probabilities` | 5 | Use for what the market thinks of one game, not any one book's price: the average implied probability (margin in) and the fair probability (margin out) for the moneyline, each puck line and each total, with how many... |
-| `get_games` | 5 | Use when querying past or future games with filters. |
-| `get_goalie_stats` | 5 | Use when ranking goalies or comparing goalie performance. |
-| `get_line_at_time` | 5 | Use for a sportsbook's line at a given moment versus the close. |
-| `get_line_vs_close` | 5 | Use for where a market opened versus where it closed, and the result against the close. |
-| `get_player_game_log` | 5 | Use when you need a player's game-by-game stat lines for a season, not a season total. |
-| `get_player_stats` | 5 | Use when you need full details for one player: bio, team, and physical attributes. |
-| `get_playoff_projections` | 5 | Use for each NHL team's chance to make the playoffs, win its division, win the Presidents' Trophy or take its conference's top seed, with projected points, from a season simulation of the remaining schedule... |
-| `get_predictions` | 5 | Use for the model's win probability for each NHL game on the current slate: home and away win probability, the A/B/C confidence grade, start time, plus the model version and when the slate was generated. |
-| `get_rest_and_travel` | 5 | Use for a team's schedule context game by game: days of rest before each game, whether it is a back-to-back (and a third game in 4 days or a fourth in 6), the home or away streak it extends, and the travel from the... |
-| `get_skater_season_stats` | 5 | Use when ranking skaters or comparing scoring. |
-| `get_team_stats` | 5 | Use when you need full details for one team: record, goals for and against, league rank, and 5v5 possession (Corsi%, Fenwick%, expected goals for and against). |
-| `get_alt_lines` | 10 | Use for alternate puck lines and totals by sportsbook: every point on each book's ladder with its price (e.g. |
-| `get_fair_prices` | 10 | Use for the no-margin (fair) price of a game's markets: each book's prices with its margin taken out, the median fair probability across books with the lowest and highest book, and that median written as American and... |
-| `get_head_to_head` | 10 | Use when comparing two teams' history. |
-| `get_lines` | 10 | Use for a team's line combinations as actually played: its forward lines and defence pairs at 5v5, power-play and penalty-kill units, ranked by seconds together over its last few games (default 3, up to 10), plus... |
-| `get_market_odds` | 10 | Use for the extra betting markets of a game as history: the regulation result (three-way, a draw is possible), the 1st period result and puck line, and the 1st, 2nd and 3rd period totals. |
-| `get_odds` | 10 | Use when checking betting lines. |
-| `get_player_props` | 10 | Use for player prop lines by sportsbook: over/under on points, goals, assists, shots on goal, blocked shots, goalie saves, power-play points, anytime and first goal scorer, from May 2023. |
-| `get_plays` | 10 | Use for play-by-play events: goals, shots, misses, blocks, faceoffs, hits, giveaways, takeaways, penalties, with rink coordinates, strength state (5v5, 5v4), zone, and the players involved. |
-| `get_prop_history` | 10 | Use to see how a player did against his prop line over time: for one market (points, goals, assists, shots on goal, blocked shots, goalie saves, power-play points, or anytime or first goal scorer), one row per game... |
-| `get_prop_movement` | 10 | Use to see how one player's prop line moved before a game: every capture we hold, book by book and oldest first, with the line, both prices and the minutes before the start. |
-| `get_prop_probabilities` | 10 | Use for what the market thinks of the player props in one game, not any one book's price: for each player and each line, the average implied probability (margin in) and the fair probability (margin out), with how... |
-| `get_shifts` | 10 | Use for who was on the ice and when: every player's shifts in one NHL game, each with period, start and end (period clock and seconds from the opening faceoff) and duration, plus the official boxscore time on ice and... |
-| `get_shot_map` | 10 | Use when you want shot locations rather than a list of events: every shot attempt with rink coordinates, shot type, strength, shooter and goalie, and for the NHL our expected-goals value (xg) on each unblocked attempt. |
-| `get_situation_time` | 10 | Use for exact time at each strength: the seconds each team spent at 5v5, 5v4, 4v5, 4v4, 6v5 with the goalie pulled and every other on-ice state in an NHL game, split into regulation and overtime, from the shift charts. |
-| `get_line_movement` | 25 | Use when analyzing how betting lines moved over time. |
-| `get_prop_backtest` | 25 | Use to test an idea about player props without pulling every row: how often a kind of prop went over or under against what the market implied, across every finished game we hold prices for that fits your filters. |
+| `get_game_detail` | 0 | What happened in one NHL game? Returns both teams' full info, all betting odds (opening is the game-day morning line and first is each book's first posted line, so opening is usually later; odds_note says so when... |
+| `get_schedule` | 0 | Which NHL games are coming up? Returns only unplayed future games for the next N days (default 7), each NHL game with line: the median across books of each book's latest pregame moneylines, puck line (home) and... |
+| `get_season_file` | 0 | How do I get a whole season in one file? Use this for a CSV or Parquet file instead of paging through calls: games, plays, player game stats or injuries for a season. |
+| `get_standings` | 0 | Where do NHL teams rank in their division or conference? Returns points, wins, losses, OT losses, regulation wins and regulation-plus-overtime wins (NHL, the first tiebreakers), each team's division rank, wildcard... |
+| `get_data_status` | 1 | How fresh is the data? Check before you rely on it, or to say when something was last updated. |
+| `list_teams` | 1 | What are the NHL team abbreviations? Returns team abbreviations, or all 32 active NHL teams with city, conference, division, and arena. |
+| `get_injuries` | 2 | Which NHL players are injured, and when are they due back? Returns the NHL injury report (Out, Day-To-Day, Injured Reserve, Suspension) with the injury and expected return, as captured on the latest day or on date,... |
+| `search_players` | 2 | What is an NHL player's id? Looks up a player by name. |
+| `get_fantasy_points` | 5 | How many fantasy points did a player score each game? Returns a player's fantasy points game by game under a named scoring system (draftkings (DraftKings classic), fanduel (FanDuel)) or your own weights, with each... |
+| `get_game_probabilities` | 5 | What does the market think of one game, apart from any one book's price? Returns the average implied probability (margin in) and the fair probability (margin out) for the moneyline, each puck line and each total,... |
+| `get_games` | 5 | Which NHL games match these filters? Lists past or future games with filters. |
+| `get_goalie_stats` | 5 | Which goalies rank highest? Ranks goalies and compares goalie performance. |
+| `get_line_at_time` | 5 | What was a sportsbook's line at a given moment, compared with the close? Returns it. |
+| `get_line_vs_close` | 5 | Where did a market open, where did it close, and how did the result compare with the close? Returns it. |
+| `get_player_game_log` | 5 | How did a player do in each game? Returns a player's game-by-game stat lines for a season, not a season total. |
+| `get_player_stats` | 5 | Who is this NHL player? Returns bio, team, and physical attributes. |
+| `get_playoff_projections` | 5 | What are each NHL team's playoff chances? Returns each NHL team's chance to make the playoffs, win its division, win the Presidents' Trophy or take its conference's top seed, with projected points, from a season... |
+| `get_predictions` | 5 | Who does our model favour in tonight's NHL games? Returns home and away win probability, the A/B/C confidence grade, start time, plus the model version and when the slate was generated. |
+| `get_rest_and_travel` | 5 | What is a team's schedule context, with rest and travel? Returns days of rest before each game, whether it is a back-to-back (and a third game in 4 days or a fourth in 6), the home or away streak it extends, and the... |
+| `get_skater_season_stats` | 5 | Which skaters rank highest? Ranks skaters and compares scoring. |
+| `get_starting_goalies` | 5 | Who starts in goal tonight? Returns for each NHL game on a day (default today, US Eastern), both teams' starting goalie with name, NHL player_id, status (confirmed, expected, likely or unknown) and when the pick last... |
+| `get_strength_of_schedule` | 5 | How hard is each team's schedule? Returns how hard each team's schedule is: the average rating of the opponents it has played and of those still to come, with home and away counts, the gap to a typical schedule and a... |
+| `get_team_stats` | 5 | How is one NHL team doing? Returns record, goals for and against, league rank, and 5v5 possession (Corsi%, Fenwick%, expected goals for and against). |
+| `get_alt_lines` | 10 | What are the alternate puck lines and totals for a game? Returns every point on each book's ladder with its price (e.g. |
+| `get_fair_prices` | 10 | What is the no-margin (fair) price of a game's markets? Returns it: each book's prices with its margin taken out, the median fair probability across books with the lowest and highest book, and that median written as... |
+| `get_head_to_head` | 10 | How have two NHL teams done against each other? Compares two teams' history. |
+| `get_lines` | 10 | Which line combinations did a team use? Returns its forward lines and defence pairs at 5v5, power-play and penalty-kill units, ranked by seconds together over its last few games (default 3, up to 10), plus each... |
+| `get_market_odds` | 10 | What did the extra betting markets for a game do over time? Returns the regulation result (three-way, a draw is possible), the 1st period result and puck line, and the 1st, 2nd and 3rd period totals. |
+| `get_odds` | 10 | What are the betting lines for an NHL game? Pass game_id for one game (10 credits): moneyline, puck line and total by bookmaker, opening and closing. |
+| `get_player_props` | 10 | What are the player prop lines for a game? Returns over/under on points, goals, assists, shots on goal, blocked shots, goalie saves, power-play points, anytime and first goal scorer, from May 2023. |
+| `get_plays` | 10 | What happened on each play? Returns goals, shots, misses, blocks, faceoffs, hits, giveaways, takeaways, penalties, with rink coordinates, strength state (5v5, 5v4), zone, and the players involved. |
+| `get_prop_history` | 10 | How did a player do against his prop line over time? Shows for one market (points, goals, assists, shots on goal, blocked shots, goalie saves, power-play points, or anytime or first goal scorer), one row per game... |
+| `get_prop_movement` | 10 | How did a player's prop line move before a game? Shows how one player's prop line moved before a game: every capture we hold, book by book and oldest first, with the line, both prices and the minutes before the start. |
+| `get_prop_probabilities` | 10 | What does the market think of the player props in one game? Returns it, apart from any one book's price: for each player and each line, the average implied probability (margin in) and the fair probability (margin... |
+| `get_shifts` | 10 | Who was on the ice and when? Returns every player's shifts in one NHL game, each with period, start and end (period clock and seconds from the opening faceoff) and duration, plus the official boxscore time on ice and... |
+| `get_shot_map` | 10 | Where were the shots taken from? Returns every shot attempt with rink coordinates, shot type, strength, shooter and goalie, and for the NHL our expected-goals value (xg) on each unblocked attempt. |
+| `get_situation_time` | 10 | How long did each team spend at each strength? Returns the seconds each team spent at 5v5, 5v4, 4v5, 4v4, 6v5 with the goalie pulled and every other on-ice state in an NHL game, split into regulation and overtime,... |
+| `get_book_accuracy` | 25 | Which sportsbooks priced games most accurately? Compares sportsbooks on how well their closing prices matched the result: for one market (moneyline, puck line, total) and up to 3 seasons, each book's Brier score and... |
+| `get_line_movement` | 25 | How did NHL betting lines move over time? Returns time-series snapshots grouped by bookmaker. |
+| `get_prop_backtest` | 25 | How often do kinds of player props go over or under? Test an idea about player props without pulling every row: how often a kind of prop went over or under against what the market implied, across every finished game... |
+| `get_prop_correlation` | 25 | How often do two or three player props in the same game hit together? Shows pass legs [{player, market, side, line?}] (a player id or full name, a market, over or under, and optionally one line to test instead of... |
 | `get_prop_projections` | 25 | Paid plans only (not available on the free plan). |
 
 ## Data Coverage
